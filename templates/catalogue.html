@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% block title %}Catalogue – Mobi's Aura{% endblock %}
+
+{% block content %}
+<div class="catalogue-hero">
+  <div class="container">
+    <span class="section-eyebrow">✦ Our Collection</span>
+    <h1>The Catalogue</h1>
+    <p>Discover pieces crafted with passion</p>
+  </div>
+</div>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <div class="container">
+    <div class="d-flex align-items-center flex-wrap gap-2">
+      <a href="{{ url_for('catalogue') }}" class="filter-btn {% if current_category == 'all' %}active{% endif %}">All</a>
+      {% for cat in categories %}
+      <a href="{{ url_for('catalogue') }}?category={{ cat['category'] }}" class="filter-btn {% if current_category == cat['category'] %}active{% endif %}">{{ cat['category'] }}</a>
+      {% endfor %}
+      <form action="{{ url_for('catalogue') }}" method="get" class="ms-auto d-flex align-items-center gap-2">
+        <input type="text" name="search" class="search-box" placeholder="Search styles…" value="{{ search }}">
+        <button type="submit" class="btn-royal" style="padding:8px 16px;font-size:12px">Search</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<section class="catalogue-section">
+  <div class="container">
+    {% if products %}
+    <div class="row g-4">
+      {% for product in products %}
+      <div class="col-6 col-md-4 col-xl-3 fade-in-up">
+        <a href="{{ url_for('product_detail', product_id=product['id']) }}" style="text-decoration:none">
+          <div class="product-card">
+            <div class="product-card-img">
+              {% if product['image'] %}
+              <img src="{{ url_for('static', filename='uploads/' + product['image']) }}" alt="{{ product['name'] }}" loading="lazy">
+              {% else %}
+              <div class="product-card-placeholder">
+                <i class="fas fa-tshirt"></i>
+                <span>{{ product['category'] }}</span>
+              </div>
+              {% endif %}
+              <span class="product-category-tag">{{ product['category'] }}</span>
+              <div class="product-overlay">
+                <span class="btn-gold">View Details</span>
+              </div>
+            </div>
+            <div class="product-card-body">
+              <div class="product-name">{{ product['name'] }}</div>
+              {% if product['description'] %}
+              <p style="font-size:12px;color:var(--gray);margin-bottom:6px;line-height:1.5">{{ product['description'][:70] }}{% if product['description']|length > 70 %}…{% endif %}</p>
+              {% endif %}
+              <div class="product-price">₦{{ "{:,.0f}".format(product['price']) }}</div>
+            </div>
+          </div>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+      <i class="fas fa-tshirt"></i>
+      <h4>No items found</h4>
+      <p>Try a different category or search term.</p>
+      <a href="{{ url_for('catalogue') }}" class="btn-royal mt-3">View All</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<a href="https://wa.me/2348065324227" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+{% endblock %}

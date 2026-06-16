@@ -1,0 +1,54 @@
+{% extends 'admin/base.html' %}
+{% block title %}Products – Admin{% endblock %}
+{% block page_title %}Products{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <p style="color:#888;font-size:13px;margin:0">{{ products|length }} product(s) total</p>
+  <a href="{{ url_for('admin_add_product') }}" class="btn-sm-gold" style="padding:9px 18px;font-size:12px"><i class="fas fa-plus me-1"></i>Add Product</a>
+</div>
+
+<div class="admin-table">
+  <table class="table table-hover mb-0">
+    <thead>
+      <tr>
+        <th>Image</th><th>Name</th><th>Category</th><th>Price</th>
+        <th>Featured</th><th>Available</th><th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in products %}
+      <tr>
+        <td>
+          {% if p['image'] %}
+          <img src="{{ url_for('static', filename='uploads/' + p['image']) }}" class="thumb-img">
+          {% else %}
+          <div class="thumb-img d-flex align-items-center justify-content-center bg-light"><i class="fas fa-tshirt text-muted"></i></div>
+          {% endif %}
+        </td>
+        <td style="font-weight:600;font-size:13px;max-width:200px">{{ p['name'] }}</td>
+        <td><span style="font-size:11px;background:#f0f2f8;color:var(--royal);padding:2px 8px;border-radius:10px">{{ p['category'] }}</span></td>
+        <td style="color:var(--gold);font-weight:700">₦{{ "{:,.0f}".format(p['price']) }}</td>
+        <td>{% if p['featured'] %}<span style="color:#15803d;font-size:16px"><i class="fas fa-check-circle"></i></span>{% else %}<span style="color:#ccc;font-size:16px"><i class="fas fa-times-circle"></i></span>{% endif %}</td>
+        <td>{% if p['available'] %}<span style="color:#15803d;font-size:16px"><i class="fas fa-check-circle"></i></span>{% else %}<span style="color:#ccc;font-size:16px"><i class="fas fa-times-circle"></i></span>{% endif %}</td>
+        <td>
+          <div class="d-flex gap-1">
+            <a href="{{ url_for('admin_edit_product', product_id=p['id']) }}" class="btn-sm-royal"><i class="fas fa-edit"></i></a>
+            <form method="post" action="{{ url_for('admin_delete_product', product_id=p['id']) }}" onsubmit="return confirm('Delete this product?')">
+              <button type="submit" class="btn-sm-danger"><i class="fas fa-trash"></i></button>
+            </form>
+          </div>
+        </td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="7" class="text-center py-5 text-muted">
+          <i class="fas fa-tshirt fa-2x mb-2 d-block" style="opacity:0.3"></i>
+          No products yet. <a href="{{ url_for('admin_add_product') }}">Add one now.</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

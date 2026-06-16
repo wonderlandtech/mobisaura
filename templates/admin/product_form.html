@@ -1,0 +1,95 @@
+{% extends 'admin/base.html' %}
+{% block title %}{{ 'Edit' if product else 'Add' }} Product – Admin{% endblock %}
+{% block page_title %}{{ 'Edit Product' if product else 'Add New Product' }}{% endblock %}
+
+{% block content %}
+<div class="mb-3">
+  <a href="{{ url_for('admin_products') }}" style="font-size:13px;color:var(--royal);text-decoration:none"><i class="fas fa-arrow-left me-1"></i>Back to Products</a>
+</div>
+
+<div class="form-section">
+  <form method="post" enctype="multipart/form-data">
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <div class="mb-4">
+          <label class="admin-form-label">Product Name *</label>
+          <input type="text" name="name" class="admin-form-control" placeholder="e.g. Elegant Asoebi Gown" required value="{{ product['name'] if product else '' }}">
+        </div>
+        <div class="mb-4">
+          <label class="admin-form-label">Description</label>
+          <textarea name="description" class="admin-form-control" rows="5" placeholder="Describe the outfit — fabric, style, occasion…">{{ product['description'] if product else '' }}</textarea>
+        </div>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="admin-form-label">Price (₦) *</label>
+            <input type="number" name="price" class="admin-form-control" placeholder="e.g. 45000" step="0.01" min="0" required value="{{ product['price'] if product else '' }}">
+          </div>
+          <div class="col-md-6">
+            <label class="admin-form-label">Category *</label>
+            <select name="category" class="admin-form-control" required>
+              {% set categories = ['Ready to Wear', 'Asoebi', 'Corporate', 'Bridal', 'Kids', 'Fashion Illustration', 'Other'] %}
+              {% for cat in categories %}
+              <option value="{{ cat }}" {% if product and product['category'] == cat %}selected{% endif %}>{{ cat }}</option>
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="mb-4">
+          <label class="admin-form-label">Product Image</label>
+          <div style="border:2px dashed rgba(13,27,110,0.15);padding:24px;text-align:center;border-radius:3px;cursor:pointer" onclick="document.getElementById('imageInput').click()">
+            {% if product and product['image'] %}
+            <img src="{{ url_for('static', filename='uploads/' + product['image']) }}" id="imgPreview" style="max-width:100%;max-height:200px;object-fit:contain">
+            {% else %}
+            <img id="imgPreview" style="max-width:100%;max-height:200px;display:none;object-fit:contain">
+            {% endif %}
+            <div id="uploadPlaceholder" {% if product and product['image'] %}style="display:none"{% endif %}>
+              <i class="fas fa-cloud-upload-alt" style="font-size:32px;color:rgba(13,27,110,0.3);margin-bottom:8px;display:block"></i>
+              <p style="font-size:12px;color:#aaa;margin:0">Click to upload image<br><span style="font-size:11px">JPG, PNG, WEBP up to 16MB</span></p>
+            </div>
+          </div>
+          <input type="file" id="imageInput" name="image" accept="image/*" style="display:none" onchange="previewImage(this)">
+        </div>
+        <div class="mb-3">
+          <label class="admin-form-label">Options</label>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:13px">
+              <input type="checkbox" name="featured" {% if product and product['featured'] %}checked{% endif %}
+                     style="width:16px;height:16px;accent-color:var(--royal)">
+              <span><strong>Featured</strong> — show on homepage</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:13px">
+              <input type="checkbox" name="available" {% if not product or product['available'] %}checked{% endif %}
+                     style="width:16px;height:16px;accent-color:var(--royal)">
+              <span><strong>Available</strong> — show in catalogue</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(13,27,110,0.08);padding-top:20px;margin-top:8px;display:flex;gap:12px">
+      <button type="submit" class="btn-sm-gold" style="padding:11px 28px;font-size:13px">
+        <i class="fas fa-save me-2"></i>{{ 'Save Changes' if product else 'Add Product' }}
+      </button>
+      <a href="{{ url_for('admin_products') }}" class="btn-sm-royal" style="padding:11px 20px;font-size:13px">Cancel</a>
+    </div>
+  </form>
+</div>
+
+{% block extra_js %}
+<script>
+function previewImage(input) {
+  if (input.files && input.files[0]) {
+    const reader = new FileReader();
+    reader.onload = e => {
+      document.getElementById('imgPreview').src = e.target.result;
+      document.getElementById('imgPreview').style.display = 'block';
+      document.getElementById('uploadPlaceholder').style.display = 'none';
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+}
+</script>
+{% endblock %}
+{% endblock %}

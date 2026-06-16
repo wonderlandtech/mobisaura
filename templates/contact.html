@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% block title %}Contact – Mobi's Aura{% endblock %}
+
+{% block content %}
+<div class="contact-hero">
+  <div class="container">
+    <span class="section-eyebrow">✦ Reach Out</span>
+    <h1 class="section-title" style="color:var(--white)">Let's Talk <em style="color:var(--gold-light)">Fashion</em></h1>
+    <p style="color:rgba(255,255,255,0.7)">We'd love to create something beautiful just for you.</p>
+  </div>
+</div>
+
+<section class="contact-section">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <div class="contact-form-wrap">
+          <h3 class="section-title mb-1">Send Us a <em>Message</em></h3>
+          <div class="section-divider mb-4"></div>
+          <form method="post" action="{{ url_for('contact') }}">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Full Name *</label>
+                <input type="text" name="name" class="form-control" placeholder="Your name" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Phone / WhatsApp</label>
+                <input type="tel" name="phone" class="form-control" placeholder="+234 …">
+              </div>
+              <div class="col-12">
+                <label class="form-label">Email Address</label>
+                <input type="email" name="email" class="form-control" placeholder="your@email.com">
+              </div>
+              <div class="col-12">
+                <label class="form-label">Your Message *</label>
+                <textarea name="message" class="form-control" rows="5" placeholder="Tell us what you have in mind — style, occasion, measurements…" required></textarea>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn-gold w-100" style="padding:14px;font-size:13px">Send Message <i class="fas fa-paper-plane ms-2"></i></button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="contact-info-card">
+          <h4>Contact Information</h4>
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fab fa-whatsapp"></i></div>
+            <div>
+              <div style="color:var(--gold-light);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:3px">WhatsApp</div>
+              <a href="https://wa.me/2348065324227" target="_blank" style="color:white;text-decoration:none">+234 806 532 4227</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <div style="color:var(--gold-light);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:3px">Email</div>
+              <a href="mailto:chimaobipriscilla@gmail.com" style="color:white;text-decoration:none">chimaobipriscilla@gmail.com</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fab fa-instagram"></i></div>
+            <div>
+              <div style="color:var(--gold-light);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:3px">Instagram</div>
+              <a href="https://instagram.com/MOBIS_AURA" target="_blank" style="color:white;text-decoration:none">@MOBIS_AURA</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fab fa-facebook"></i></div>
+            <div>
+              <div style="color:var(--gold-light);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:3px">Facebook</div>
+              <span>Nweke Chimaobi</span>
+            </div>
+          </div>
+          <div style="border-top:1px solid rgba(201,168,76,0.2);margin-top:24px;padding-top:24px">
+            <p style="color:rgba(255,255,255,0.6);font-size:13px;line-height:1.8">
+              <i class="fas fa-clock me-2" style="color:var(--gold)"></i>
+              We typically respond within <strong style="color:white">24 hours</strong>. For urgent orders, WhatsApp is fastest!
+            </p>
+            <a href="https://wa.me/2348065324227?text=Hi%20Mobi's%20Aura!%20I'd%20like%20to%20make%20an%20enquiry." target="_blank" class="btn-gold d-block text-center mt-3" style="padding:12px">
+              <i class="fab fa-whatsapp me-2"></i>Chat on WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<a href="https://wa.me/2348065324227" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+{% endblock %}

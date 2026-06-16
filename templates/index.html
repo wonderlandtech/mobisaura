@@ -1,0 +1,179 @@
+{% extends 'base.html' %}
+{% block title %}Mobi's Aura – Fashion Brand | Stitching Ideas into Reality{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-gold-line"></div>
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6 hero-content" data-aos="fade-right">
+        <span class="hero-eyebrow">✦ Creative Fashion Brand</span>
+        <h1>Style That<br>Speaks <em>Your</em><br>Language</h1>
+        <p class="hero-sub">We are committed to creating stunning, creative, modest, and generous styles that suit your desire and class. Every stitch tells your story.</p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="{{ url_for('catalogue') }}" class="btn-gold">Explore Catalogue</a>
+          <a href="{{ url_for('contact') }}" class="btn-outline-gold">Book a Fitting</a>
+        </div>
+      </div>
+      <div class="col-lg-6 hero-image-wrap mt-4 mt-lg-0">
+        <img src="{{ url_for('static', filename='images/flyer.jpg') }}" alt="Mobi's Aura Fashion" class="img-fluid">
+        <div class="hero-badge">
+          <strong>2+</strong>
+          Years of<br>Excellence
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES STRIP -->
+<div class="services-strip">
+  <div class="container">
+    <div class="d-flex justify-content-center flex-wrap">
+      <span class="service-pill"><i class="fas fa-star"></i> Ready to Wear</span>
+      <span class="service-pill"><i class="fas fa-star"></i> Asoebi Dresses</span>
+      <span class="service-pill"><i class="fas fa-star"></i> Corporate Wear</span>
+      <span class="service-pill"><i class="fas fa-star"></i> Bridal Collections</span>
+      <span class="service-pill"><i class="fas fa-star"></i> Kids Wear</span>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURED PRODUCTS -->
+<section class="featured-section">
+  <div class="container">
+    <div class="row align-items-end mb-40">
+      <div class="col-lg-7">
+        <span class="section-eyebrow">✦ Our Work</span>
+        <h2 class="section-title">Featured <em>Pieces</em></h2>
+        <div class="section-divider"></div>
+        <p class="text-muted">Each creation is a masterpiece crafted with precision, love, and a deep understanding of style.</p>
+      </div>
+      <div class="col-lg-5 text-lg-end mt-3 mt-lg-0">
+        <a href="{{ url_for('catalogue') }}" class="btn-outline-gold">View Full Catalogue <i class="fas fa-arrow-right ms-2"></i></a>
+      </div>
+    </div>
+
+    {% if featured %}
+    <div class="row g-4">
+      {% for product in featured %}
+      <div class="col-6 col-md-4 col-lg-4 fade-in-up">
+        <a href="{{ url_for('product_detail', product_id=product['id']) }}" style="text-decoration:none">
+          <div class="product-card">
+            <div class="product-card-img">
+              {% if product['image'] %}
+              <img src="{{ url_for('static', filename='uploads/' + product['image']) }}" alt="{{ product['name'] }}" loading="lazy">
+              {% else %}
+              <div class="product-card-placeholder">
+                <i class="fas fa-tshirt"></i>
+                <span>{{ product['category'] }}</span>
+              </div>
+              {% endif %}
+              <span class="product-category-tag">{{ product['category'] }}</span>
+              <div class="product-overlay">
+                <span class="btn-gold btn-sm">View Details</span>
+              </div>
+            </div>
+            <div class="product-card-body">
+              <div class="product-name">{{ product['name'] }}</div>
+              <div class="product-price btn-gold text-white">₦{{ "{:,.0f}".format(product['price']) }}<span class="text-white">/ piece</span></div>
+            </div>
+          </div>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+      <i class="fas fa-tshirt fa-3x text-muted mb-3" style="opacity:0.3"></i>
+      <p class="text-muted">Products coming soon. Check back shortly!</p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why-section">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-eyebrow">✦ Our Promise</span>
+      <h2 class="section-title" style="color:var(--white)">Why Choose <em style="color:var(--gold-light)">Mobi's Aura</em></h2>
+      <div class="section-divider mx-auto"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3 fade-in-up">
+        <div class="why-card">
+          <div class="why-icon"><i class="fas fa-pencil-ruler"></i></div>
+          <h5>Bespoke Design</h5>
+          <p>Every piece is crafted to your exact measurements and vision. No two outfits are alike.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 fade-in-up">
+        <div class="why-card">
+          <div class="why-icon"><i class="fas fa-gem"></i></div>
+          <h5>Premium Fabrics</h5>
+          <p>We source only the finest materials to ensure your outfit feels as beautiful as it looks.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 fade-in-up">
+        <div class="why-card">
+          <div class="why-icon"><i class="fas fa-clock"></i></div>
+          <h5>On-Time Delivery</h5>
+          <p>Your event date is sacred to us. We deliver every order on schedule without compromise.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 fade-in-up">
+        <div class="why-card">
+          <div class="why-icon"><i class="fas fa-heart"></i></div>
+          <h5>Crafted with Love</h5>
+          <p>Fashion is personal. We listen, understand, and pour passion into every stitch we make.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+{% if testimonials %}
+<section class="testimonials-section">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-eyebrow">✦ Happy Clients</span>
+      <h2 class="section-title">What They're <em>Saying</em></h2>
+      <div class="section-divider mx-auto"></div>
+    </div>
+    <div class="row g-4">
+      {% for t in testimonials %}
+      <div class="col-md-4 fade-in-up">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            {% for i in range(t['rating']) %}<i class="fas fa-star"></i>{% endfor %}
+          </div>
+          <p class="testimonial-text">"{{ t['message'] }}"</p>
+          <div class="testimonial-author">— {{ t['name'] }}</div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <div class="container">
+    <span class="section-eyebrow">✦ Get Started Today</span>
+    <h2>Ready to Wear Your <em style="color:var(--gold-light)">Dream</em>?</h2>
+    <p>Contact us today and let's bring your style vision to life.</p>
+    <div class="d-flex justify-content-center flex-wrap gap-3">
+      <a href="{{ url_for('contact') }}" class="btn-gold">Book a Consultation</a>
+      <a href="https://wa.me/2348065324227" target="_blank" class="btn-outline-gold"><i class="fab fa-whatsapp me-2"></i>WhatsApp Us</a>
+    </div>
+  </div>
+</section>
+
+<a href="https://wa.me/2348065324227" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+{% endblock %}

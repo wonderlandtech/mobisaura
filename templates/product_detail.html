@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% block title %}{{ product['name'] }} – Mobi's Aura{% endblock %}
+
+{% block content %}
+<div class="breadcrumb-bar">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Home</a></li>
+        <li class="breadcrumb-item"><a href="{{ url_for('catalogue') }}">Catalogue</a></li>
+        <li class="breadcrumb-item active">{{ product['name'] }}</li>
+      </ol>
+    </nav>
+  </div>
+</div>
+
+<section class="detail-section">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-5">
+        <div class="detail-img-wrap">
+          {% if product['image'] %}
+          <img src="{{ url_for('static', filename='uploads/' + product['image']) }}" alt="{{ product['name'] }}">
+          {% else %}
+          <div class="product-card-placeholder" style="aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--royal),var(--royal-mid));color:var(--gold-light)">
+            <i class="fas fa-tshirt" style="font-size:60px;opacity:0.5"></i>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="product-detail-category">{{ product['category'] }}</div>
+        <h1 class="product-detail-name">{{ product['name'] }}</h1>
+        <div class="product-detail-price">₦{{ "{:,.0f}".format(product['price']) }}</div>
+        {% if product['description'] %}
+        <p class="product-detail-desc">{{ product['description'] }}</p>
+        {% endif %}
+        <div class="d-flex flex-wrap gap-3 mb-4">
+          <a href="https://wa.me/2348065324227?text=Hi%20Mobi's%20Aura!%20I'm%20interested%20in%20'{{ product['name'] }}'%20(₦{{ '{:,.0f}'.format(product['price']) }}).%20Please%20tell%20me%20more."
+             target="_blank" class="whatsapp-btn">
+            <i class="fab fa-whatsapp"></i> Order via WhatsApp
+          </a>
+          <a href="{{ url_for('contact') }}" class="btn-royal">Enquire Now</a>
+        </div>
+        <div style="background:var(--gray-light);padding:18px 20px;border-left:3px solid var(--gold)">
+          <p style="font-size:13px;color:var(--text-body);margin:0"><i class="fas fa-info-circle me-2" style="color:var(--gold)"></i>
+          Need a custom size or colour? Message us on WhatsApp and we'll tailor it just for you.</p>
+        </div>
+        <div class="mt-4 d-flex gap-4">
+          <div style="text-align:center">
+            <i class="fas fa-ruler-combined" style="color:var(--gold);font-size:20px"></i>
+            <p style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--gray);margin-top:4px">Custom Fit</p>
+          </div>
+          <div style="text-align:center">
+            <i class="fas fa-shipping-fast" style="color:var(--gold);font-size:20px"></i>
+            <p style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--gray);margin-top:4px">Fast Delivery</p>
+          </div>
+          <div style="text-align:center">
+            <i class="fas fa-award" style="color:var(--gold);font-size:20px"></i>
+            <p style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--gray);margin-top:4px">Quality Assured</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if related %}
+<section style="padding:50px 0;background:var(--cream)">
+  <div class="container">
+    <h3 class="section-title mb-1">More from <em>{{ product['category'] }}</em></h3>
+    <div class="section-divider mb-4"></div>
+    <div class="row g-4">
+      {% for p in related %}
+      <div class="col-6 col-md-3">
+        <a href="{{ url_for('product_detail', product_id=p['id']) }}" style="text-decoration:none">
+          <div class="product-card">
+            <div class="product-card-img">
+              {% if p['image'] %}
+              <img src="{{ url_for('static', filename='uploads/' + p['image']) }}" alt="{{ p['name'] }}" loading="lazy">
+              {% else %}
+              <div class="product-card-placeholder"><i class="fas fa-tshirt"></i></div>
+              {% endif %}
+              <span class="product-category-tag">{{ p['category'] }}</span>
+            </div>
+            <div class="product-card-body">
+              <div class="product-name">{{ p['name'] }}</div>
+              <div class="product-price">₦{{ "{:,.0f}".format(p['price']) }}</div>
+            </div>
+          </div>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<a href="https://wa.me/2348065324227" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+{% endblock %}

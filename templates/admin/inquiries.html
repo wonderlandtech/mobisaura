@@ -1,0 +1,45 @@
+{% extends 'admin/base.html' %}
+{% block title %}Inquiries – Admin{% endblock %}
+{% block page_title %}Inquiries{% endblock %}
+
+{% block content %}
+<div class="admin-table">
+  <table class="table table-hover mb-0">
+    <thead>
+      <tr><th>Name</th><th>Contact</th><th>Message</th><th>Date</th><th>Status</th><th>Update</th></tr>
+    </thead>
+    <tbody>
+      {% for inq in inquiries %}
+      <tr>
+        <td style="font-weight:600;font-size:13px">{{ inq['name'] }}</td>
+        <td style="font-size:12px">
+          {% if inq['phone'] %}<div><i class="fas fa-phone me-1 text-muted"></i>{{ inq['phone'] }}</div>{% endif %}
+          {% if inq['email'] %}<div><i class="fas fa-envelope me-1 text-muted"></i>{{ inq['email'] }}</div>{% endif %}
+        </td>
+        <td style="font-size:13px;max-width:280px;color:#555">{{ inq['message'][:120] }}{% if inq['message']|length > 120 %}…{% endif %}</td>
+        <td style="font-size:12px;color:#888;white-space:nowrap">{{ inq['created_at'][:16] }}</td>
+        <td>
+          {% if inq['status'] == 'new' %}<span class="badge-new">New</span>
+          {% elif inq['status'] == 'read' %}<span class="badge-read">Read</span>
+          {% else %}<span class="badge-done">Done</span>{% endif %}
+        </td>
+        <td>
+          <form method="post" action="{{ url_for('update_inquiry_status', inquiry_id=inq['id']) }}">
+            <div class="d-flex gap-1">
+              <select name="status" class="admin-form-control" style="padding:4px 8px;font-size:11px;width:80px">
+                <option value="new" {% if inq['status']=='new' %}selected{% endif %}>New</option>
+                <option value="read" {% if inq['status']=='read' %}selected{% endif %}>Read</option>
+                <option value="done" {% if inq['status']=='done' %}selected{% endif %}>Done</option>
+              </select>
+              <button type="submit" class="btn-sm-royal" style="padding:4px 10px;font-size:11px">Save</button>
+            </div>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="6" class="text-center py-5 text-muted"><i class="fas fa-inbox fa-2x mb-2 d-block" style="opacity:0.3"></i>No inquiries yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

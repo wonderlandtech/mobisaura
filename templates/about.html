@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% block title %}About Us – Mobi's Aura{% endblock %}
+
+{% block content %}
+<section class="about-hero">
+  <div class="container text-center">
+    <span class="section-eyebrow">✦ Our Story</span>
+    <h1 class="section-title" style="color:var(--white);font-size:clamp(36px,5vw,60px)">Stitching <em style="color:var(--gold-light)">Ideas</em><br>into Reality</h1>
+  </div>
+</section>
+
+<section class="about-section">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5">
+        <img src="{{ url_for('static', filename='images/logo_mannequin.jpg') }}" alt="Mobi's Aura" class="img-fluid" style="border:3px solid var(--gold);">
+      </div>
+      <div class="col-lg-7">
+        <span class="section-eyebrow">✦ Who We Are</span>
+        <h2 class="section-title">A Brand Built on <em>Passion</em></h2>
+        <div class="section-divider"></div>
+        <p style="line-height:1.9;color:var(--text-body);margin-bottom:16px">
+          Mobi's Aura is a creative fashion brand dedicated to bringing your unique style visions to life. We believe that fashion is not just about clothing — it's a statement, a confidence boost, and a personal signature.
+        </p>
+        <p style="line-height:1.9;color:var(--text-body);margin-bottom:24px">
+          Founded with a deep love for tailoring and design, we have grown into a trusted name for those who want outfits that are stunning, modest, and perfectly tailored to their desires and class. Whether it's a grand Asoebi event, a corporate boardroom, your wedding day, or a stylish everyday look — we've got you covered.
+        </p>
+        <div class="row g-3">
+          <div class="col-6 col-md-3">
+            <div class="stat-box">
+              <span class="number">500+</span>
+              <span class="label">Happy Clients</span>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-box">
+              <span class="number">5+</span>
+              <span class="label">Years Active</span>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-box">
+              <span class="number">5</span>
+              <span class="label">Style Lines</span>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-box">
+              <span class="number">100%</span>
+              <span class="label">Custom Made</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding:80px 0;background:var(--cream)">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-eyebrow">✦ What We Offer</span>
+      <h2 class="section-title">Our <em>Services</em></h2>
+      <div class="section-divider mx-auto"></div>
+    </div>
+    <div class="row g-4">
+      {% set services = [
+        ('fas fa-tshirt', 'Ready to Wear', 'Stylish, off-the-rack pieces designed with care, available immediately for your next outing.'),
+        ('fas fa-heart', 'Asoebi Dresses', 'Coordinated, elegant dresses perfect for weddings and ceremonies that keep you in perfect harmony.'),
+        ('fas fa-briefcase', 'Corporate Wear', 'Sharp, polished professional attire that commands respect and speaks success.'),
+        ('fas fa-ring', 'Bridal Collections', 'From elegant white gowns to stunning traditional bridal wear — your dream wedding look awaits.'),
+        ('fas fa-child', 'Kids Wear', 'Adorable, well-crafted outfits for your little ones that are comfortable and fashion-forward.'),
+      ] %}
+      {% for icon, title, desc in services %}
+      <div class="col-md-6 col-lg-4 fade-in-up">
+        <div class="why-card" style="border:1px solid rgba(13,27,110,0.1);background:var(--white)">
+          <div class="why-icon" style="background:rgba(13,27,110,0.05);border-color:rgba(13,27,110,0.15);color:var(--royal)">
+            <i class="{{ icon }}"></i>
+          </div>
+          <h5 style="color:var(--royal-dark)">{{ title }}</h5>
+          <p style="color:var(--text-body)">{{ desc }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section style="padding:80px 0;background:var(--royal);text-align:center">
+  <div class="container">
+    <span class="section-eyebrow">✦ Ready to Work With Us?</span>
+    <h2 class="section-title" style="color:var(--white)">Let's Create Something <em style="color:var(--gold-light)">Beautiful</em></h2>
+    <p style="color:rgba(255,255,255,0.7);margin-bottom:30px">Reach out and let's start stitching your dream into reality.</p>
+    <a href="{{ url_for('contact') }}" class="btn-gold">Get in Touch</a>
+  </div>
+</section>
+
+<a href="https://wa.me/2348065324227" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+{% endblock %}

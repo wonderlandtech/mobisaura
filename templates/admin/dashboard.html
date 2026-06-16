@@ -1,0 +1,119 @@
+{% extends 'admin/base.html' %}
+{% block title %}Dashboard – Mobi's Aura Admin{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<!-- STATS -->
+<div class="row g-4 mb-4">
+  <div class="col-6 col-lg-3">
+    <div class="stat-card">
+      <div class="stat-icon"><i class="fas fa-tshirt"></i></div>
+      <div>
+        <div class="stat-value">{{ total_products }}</div>
+        <div class="stat-label">Products</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="stat-card">
+      <div class="stat-icon" style="background:linear-gradient(135deg,#166534,#15803d)"><i class="fas fa-envelope"></i></div>
+      <div>
+        <div class="stat-value">{{ total_inquiries }}</div>
+        <div class="stat-label">Total Inquiries</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="stat-card">
+      <div class="stat-icon" style="background:linear-gradient(135deg,#9a3412,#c2410c)"><i class="fas fa-bell"></i></div>
+      <div>
+        <div class="stat-value">{{ new_inquiries }}</div>
+        <div class="stat-label">New Inquiries</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="stat-card">
+      <div class="stat-icon" style="background:linear-gradient(135deg,#854d0e,#ca8a04)"><i class="fas fa-star"></i></div>
+      <div>
+        <div class="stat-value">{{ total_testimonials }}</div>
+        <div class="stat-label">Testimonials</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <!-- RECENT PRODUCTS -->
+  <div class="col-lg-6">
+    <div class="admin-table">
+      <div class="card-header-admin">
+        <h6><i class="fas fa-tshirt me-2 text-muted"></i>Recent Products</h6>
+        <a href="{{ url_for('admin_add_product') }}" class="btn-sm-gold"><i class="fas fa-plus me-1"></i>Add New</a>
+      </div>
+      <table class="table table-hover mb-0">
+        <thead>
+          <tr><th>Product</th><th>Category</th><th>Price</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+          {% for p in recent_products %}
+          <tr>
+            <td>
+              <div class="d-flex align-items-center gap-2">
+                {% if p['image'] %}
+                <img src="{{ url_for('static', filename='uploads/' + p['image']) }}" class="thumb-img">
+                {% else %}
+                <div class="thumb-img d-flex align-items-center justify-content-center bg-light"><i class="fas fa-tshirt text-muted"></i></div>
+                {% endif %}
+                <span style="font-weight:500;font-size:13px">{{ p['name'] }}</span>
+              </div>
+            </td>
+            <td><span style="font-size:11px;background:#f0f2f8;color:var(--royal);padding:2px 8px;border-radius:10px">{{ p['category'] }}</span></td>
+            <td style="color:var(--gold);font-weight:600">₦{{ "{:,.0f}".format(p['price']) }}</td>
+            <td><a href="{{ url_for('admin_edit_product', product_id=p['id']) }}" class="btn-sm-royal">Edit</a></td>
+          </tr>
+          {% else %}
+          <tr><td colspan="4" class="text-center text-muted py-3" style="font-size:13px">No products yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <div style="padding:12px 16px;border-top:1px solid rgba(13,27,110,0.06)">
+        <a href="{{ url_for('admin_products') }}" style="font-size:12px;color:var(--royal);text-decoration:none">View all products →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- RECENT INQUIRIES -->
+  <div class="col-lg-6">
+    <div class="admin-table">
+      <div class="card-header-admin">
+        <h6><i class="fas fa-envelope me-2 text-muted"></i>Recent Inquiries</h6>
+        <a href="{{ url_for('admin_inquiries') }}" class="btn-sm-royal">View All</a>
+      </div>
+      <table class="table table-hover mb-0">
+        <thead>
+          <tr><th>Name</th><th>Date</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          {% for inq in recent_inquiries %}
+          <tr>
+            <td style="font-weight:500;font-size:13px">{{ inq['name'] }}</td>
+            <td style="font-size:12px;color:#888">{{ inq['created_at'][:10] }}</td>
+            <td>
+              {% if inq['status'] == 'new' %}<span class="badge-new">New</span>
+              {% elif inq['status'] == 'read' %}<span class="badge-read">Read</span>
+              {% else %}<span class="badge-done">Done</span>{% endif %}
+            </td>
+          </tr>
+          {% else %}
+          <tr><td colspan="3" class="text-center text-muted py-3" style="font-size:13px">No inquiries yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <div style="padding:12px 16px;border-top:1px solid rgba(13,27,110,0.06)">
+        <a href="{{ url_for('admin_inquiries') }}" style="font-size:12px;color:var(--royal);text-decoration:none">View all inquiries →</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

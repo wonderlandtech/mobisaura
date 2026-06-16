@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Admin – Mobi's Aura{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --royal: #0d1b6e; --royal-dark: #081044; --gold: #C9A84C;
+      --gold-light: #e8c96a; --sidebar-w: 240px;
+    }
+    body { font-family: 'Jost', sans-serif; background: #f0f2f8; margin: 0; }
+    .admin-sidebar {
+      position: fixed; left: 0; top: 0; bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--royal-dark);
+      border-right: 2px solid var(--gold);
+      z-index: 1000; overflow-y: auto;
+      display: flex; flex-direction: column;
+    }
+    .sidebar-brand {
+      padding: 20px 18px 14px;
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+      text-decoration: none;
+    }
+    .sidebar-brand img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); }
+    .sidebar-brand-name { color: white; font-family: 'Cormorant Garamond', serif; font-size: 17px; font-weight: 700; display: block; }
+    .sidebar-brand-sub { color: var(--gold-light); font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; font-style: italic; }
+    .sidebar-section-label {
+      font-size: 9px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+      color: rgba(255,255,255,0.3); padding: 18px 18px 6px;
+    }
+    .sidebar-nav a {
+      display: flex; align-items: center; gap: 10px;
+      padding: 11px 18px;
+      color: rgba(255,255,255,0.7);
+      text-decoration: none; font-size: 13px; font-weight: 500;
+      transition: all 0.25s;
+      border-left: 3px solid transparent;
+    }
+    .sidebar-nav a:hover, .sidebar-nav a.active {
+      color: var(--gold-light); background: rgba(201,168,76,0.08);
+      border-left-color: var(--gold);
+    }
+    .sidebar-nav a i { width: 18px; text-align: center; font-size: 14px; }
+    .sidebar-footer { margin-top: auto; padding: 16px 18px; border-top: 1px solid rgba(201,168,76,0.1); }
+    .admin-main { margin-left: var(--sidebar-w); min-height: 100vh; }
+    .admin-topbar {
+      background: white; border-bottom: 1px solid rgba(13,27,110,0.1);
+      padding: 14px 28px; display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .page-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--royal-dark); font-weight: 700; margin: 0; }
+    .admin-content { padding: 28px; }
+    .stat-card {
+      background: white; border-radius: 4px;
+      border: 1px solid rgba(13,27,110,0.08);
+      padding: 24px; display: flex; align-items: center; gap: 18px;
+      transition: box-shadow 0.25s;
+    }
+    .stat-card:hover { box-shadow: 0 8px 30px rgba(13,27,110,0.1); }
+    .stat-icon {
+      width: 52px; height: 52px;
+      background: linear-gradient(135deg, var(--royal), #2a3fa8);
+      border-radius: 10px; display: flex;
+      align-items: center; justify-content: center;
+      font-size: 22px; color: var(--gold-light); flex-shrink: 0;
+    }
+    .stat-value { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 700; color: var(--royal-dark); line-height: 1; }
+    .stat-label { font-size: 12px; color: #888; letter-spacing: 0.05em; text-transform: uppercase; }
+    .admin-table { background: white; border-radius: 4px; overflow: hidden; border: 1px solid rgba(13,27,110,0.08); }
+    .admin-table table { margin: 0; }
+    .admin-table thead th { background: var(--royal); color: var(--gold-light); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; border: none; padding: 14px 16px; font-weight: 600; }
+    .admin-table tbody td { padding: 12px 16px; vertical-align: middle; font-size: 13px; border-bottom: 1px solid rgba(13,27,110,0.06); }
+    .admin-table tbody tr:last-child td { border-bottom: none; }
+    .badge-new { background: #dcfce7; color: #166534; font-size: 10px; padding: 3px 8px; border-radius: 10px; font-weight: 600; }
+    .badge-read { background: #f1f5f9; color: #64748b; font-size: 10px; padding: 3px 8px; border-radius: 10px; font-weight: 600; }
+    .badge-done { background: #dbeafe; color: #1d4ed8; font-size: 10px; padding: 3px 8px; border-radius: 10px; font-weight: 600; }
+    .btn-sm-royal { background: var(--royal); color: white; border: none; padding: 5px 12px; font-size: 11px; border-radius: 3px; cursor: pointer; text-decoration: none; display: inline-block; transition: 0.2s; }
+    .btn-sm-royal:hover { background: var(--royal-dark); color: white; }
+    .btn-sm-gold { background: var(--gold); color: #081044; border: none; padding: 5px 12px; font-size: 11px; border-radius: 3px; cursor: pointer; text-decoration: none; display: inline-block; transition: 0.2s; font-weight: 600; }
+    .btn-sm-gold:hover { background: var(--gold-light); }
+    .btn-sm-danger { background: #fee2e2; color: #dc2626; border: none; padding: 5px 12px; font-size: 11px; border-radius: 3px; cursor: pointer; transition: 0.2s; }
+    .btn-sm-danger:hover { background: #dc2626; color: white; }
+    .card-header-admin { background: white; border-bottom: 1px solid rgba(13,27,110,0.08); padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; }
+    .card-header-admin h6 { font-weight: 700; color: var(--royal-dark); margin: 0; font-size: 14px; }
+    .form-section { background: white; border: 1px solid rgba(13,27,110,0.08); border-radius: 4px; padding: 28px; }
+    .admin-form-label { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--royal-dark); margin-bottom: 6px; display: block; }
+    .admin-form-control { border: 1px solid rgba(13,27,110,0.15); border-radius: 3px; padding: 9px 12px; font-size: 13px; width: 100%; transition: 0.25s; }
+    .admin-form-control:focus { border-color: var(--royal); outline: none; box-shadow: 0 0 0 3px rgba(13,27,110,0.08); }
+    .thumb-img { width: 48px; height: 48px; object-fit: cover; border-radius: 3px; border: 1px solid rgba(13,27,110,0.1); }
+    @media (max-width: 768px) {
+      .admin-sidebar { transform: translateX(-100%); transition: 0.3s; }
+      .admin-sidebar.open { transform: translateX(0); }
+      .admin-main { margin-left: 0; }
+    }
+  </style>
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<aside class="admin-sidebar" id="adminSidebar">
+  <a href="{{ url_for('admin_dashboard') }}" class="sidebar-brand d-flex align-items-center gap-2">
+    <img src="{{ url_for('static', filename='images/logo_circle.jpg') }}" alt="Logo">
+    <div>
+      <span class="sidebar-brand-name">Mobi's Aura</span>
+      <span class="sidebar-brand-sub">Admin Panel</span>
+    </div>
+  </a>
+
+  <div class="sidebar-section-label">Main</div>
+  <nav class="sidebar-nav">
+    <a href="{{ url_for('admin_dashboard') }}" class="{% if request.endpoint == 'admin_dashboard' %}active{% endif %}">
+      <i class="fas fa-th-large"></i> Dashboard
+    </a>
+    <a href="{{ url_for('admin_products') }}" class="{% if 'product' in request.endpoint %}active{% endif %}">
+      <i class="fas fa-tshirt"></i> Products
+    </a>
+    <a href="{{ url_for('admin_inquiries') }}" class="{% if request.endpoint == 'admin_inquiries' %}active{% endif %}">
+      <i class="fas fa-envelope"></i> Inquiries
+    </a>
+    <a href="{{ url_for('admin_testimonials') }}" class="{% if request.endpoint == 'admin_testimonials' %}active{% endif %}">
+      <i class="fas fa-star"></i> Testimonials
+    </a>
+  </nav>
+
+  <div class="sidebar-section-label">System</div>
+  <nav class="sidebar-nav">
+    <a href="{{ url_for('admin_settings') }}" class="{% if request.endpoint == 'admin_settings' %}active{% endif %}">
+      <i class="fas fa-cog"></i> Settings
+    </a>
+    <a href="{{ url_for('index') }}" target="_blank">
+      <i class="fas fa-external-link-alt"></i> View Website
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <a href="{{ url_for('admin_logout') }}" style="display:flex;align-items:center;gap:8px;color:rgba(255,255,255,0.5);font-size:13px;text-decoration:none;padding:8px 0">
+      <i class="fas fa-sign-out-alt"></i> Logout
+    </a>
+  </div>
+</aside>
+
+<main class="admin-main">
+  <div class="admin-topbar">
+    <h1 class="page-title">{% block page_title %}Dashboard{% endblock %}</h1>
+    <div class="d-flex align-items-center gap-3">
+      <span style="font-size:13px;color:#888">Hello, <strong style="color:var(--royal-dark)">{{ session.get('admin_username','Admin') }}</strong></span>
+      <a href="{{ url_for('admin_logout') }}" style="font-size:12px;color:var(--royal);text-decoration:none;border:1px solid rgba(13,27,110,0.2);padding:6px 14px;border-radius:3px">
+        <i class="fas fa-sign-out-alt me-1"></i>Logout
+      </a>
+    </div>
+  </div>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="px-4 pt-3">
+        {% for category, message in messages %}
+          <div class="alert alert-{{ 'success' if category == 'success' else 'danger' }} alert-dismissible fade show" role="alert" style="border-radius:3px;font-size:13px">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <div class="admin-content">
+    {% block content %}{% endblock %}
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>
